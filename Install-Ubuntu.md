@@ -161,7 +161,7 @@ nano conf/node.conf
 ```
 
 4. Replace the `seed` configuration in `nodeConfig` with the full address you wrote down. Save the file after editting.
-```json
+```javascript
 // In `conf/node.conf`, look for:
 nodeConfig{
   seed: "/ip4/127.0.0.1/tcp/37297/ipfs/QmbvPuDp447S4BDJpohsaYdctuk2KjUoKxUTKXRkt6xi8C"
