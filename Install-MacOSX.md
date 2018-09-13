@@ -149,8 +149,3 @@ INFO[0000] Stream Connected! Peer Addr:/ip4/127.0.0.1/tcp/12345
 * `getbalance -address WALLETADDRESS`
 * `send -from WALLETADDRESS1 -to WALLETADDRESS2 -amount 1`
 
-
-### (Optional) Download GoLand IDE
-1. Navigate to [JetBrains GoLand download page](https://www.jetbrains.com/go/download/) using your favourite browser.
-2. Click the "Download" button
-3. Install
