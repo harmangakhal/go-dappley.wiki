@@ -12,7 +12,7 @@ export PATH=$PATH:$GOROOT/bin
 ```
 > Tips: To make the `GOROOT` variable permanent, add `export PATH=$PATH:/usr/local/go/bin` to the bottom of the `~/.bash_profile` file and run command `source ~/.bash_profile`
 
-5. Verify Go installation
+4. Verify Go installation
 ```bash
 go version
 
@@ -68,19 +68,19 @@ export PATH=$GOPATH/bin:$GOROOT/bin:$PATH
 
 ### Download and Run dappley in Go Workspace
 
-2. Get the Go project from github
+1. Get the Go project from github
 ```bash
 cd /path/to/go/workspace/src
 go get -u -v github.com/dappley/go-dappley
 ```
 
-4. Check, install dependencies and run tests.
+2. Check, install dependencies and run tests.
 ```bash
 cd /path/to/go/workspace/src/github.com/dappley/go-dappley
 make # do this with every commit in case there’s new library installed;
      # all tests should run and pass (ask for help if not)
 ```
-5. Try to run it!
+3. Try to run it!
 ```bash
 cd dapp
 ./dapp
@@ -103,7 +103,7 @@ exit
 Enter command: INFO[0000] PoW started...
 ```
 
-5. To stop the program, type `exit` then press "Enter".
+4. To stop the program, type `exit` then press "Enter".
 
 ### Run a Test Network of dappley Nodes
 1. Run a seed node
