@@ -1,4 +1,4 @@
-This document is for developers who would like to submit a pull request.
+Thank you for considering contributing to go-dappley. Any contribution from bug-fixing to design ideas is appreciated. This document is for developers who would like to participate developing this project. Please read it carefully to make your contribution accepted quickly and smoothly.
 
 ## Setup Development Environment
 
