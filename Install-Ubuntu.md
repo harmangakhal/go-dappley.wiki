@@ -183,36 +183,3 @@ INFO[0000] Stream Connected! Peer Addr:/ip4/127.0.0.1/tcp/12345
 * `addbalance -address WALLETADDRESS`
 * `getbalance -address WALLETADDRESS`
 * `send -from WALLETADDRESS1 -to WALLETADDRESS2 -amount 1`
-
-
-### (Optional) Download GoLand IDE
-1. Navigate to [JetBrains GoLand download page](https://www.jetbrains.com/go/download/) using your favourite browser.
-2. Click the "Download" button
-3. Unpack the `GoLand-WHATEVER.VERSION.tar.gz` file using the following command:
-```bash
-tar -xzf GoLand-WHATEVER.VERSION.tar.gz
-# Move the extracted folder to a desired locations
-mv GoLand-WHATEVER.VERSION /path/to/goland
-```
-4. Run `GoLand.sh` from the `bin` subdirectory.
-```bash
-cd /path/to/goland/bin
-./GoLand.sh
-```
-5. (Optional) If you are using the default GNOME desktop, you may add GoLand in the launcher by using the following commands:
-```bash
-nano ~/.local/share/applications/jetbrains-goland.desktop
-```
-Then paste the following contents to the file:
-```ini
-[Desktop Entry]
-Version=1.0
-Type=Application
-Name=JetBrains GoLand
-Icon=/path/to/goland/bin/goland.png
-Exec="/path/to/goland/bin/goland.sh" %f
-Comment=GoLand IDE
-Categories=Development;IDE;
-Terminal=false
-StartupWMClass=jetbrains-goland
-```works
