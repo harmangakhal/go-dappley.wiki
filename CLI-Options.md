@@ -21,5 +21,6 @@ Usage:
   addProducer
 
   help
+
 Note: Use the command 'cli help' to get the command usage in details
 
