@@ -22,5 +22,7 @@ Usage:
 
   help
 
+Example:  $ ./cli getBalance -address  dJLJVUSEJdBaKH1vWwmSdUWxh215xUxHRw
+
 Note: Use the command 'cli help' to get the command usage in details
 
