@@ -1,9 +1,6 @@
 Usage:
-
   getBlocks
-
   getBlockchainInfo
-
   getBalance
   getPeerInfo
   send
