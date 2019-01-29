@@ -34,6 +34,7 @@ Get the RPC API version running on the node.
 #### Returns
 ##### Success
 `OK`
+
 | Field | Description |
 |---|---|
 | `protoVersion` ||
@@ -41,6 +42,7 @@ Get the RPC API version running on the node.
 
 ##### Errors
 `INVALIDARGUMENT` - proto version given is invalid
+
 `UNIMPLEMENTED` - major version mismatch
 
 Apart from these errors, there could be [general errors](https://grpc.io/docs/guides/error.html#general-errors) and [network failures](https://grpc.io/docs/guides/error.html#network-failures).
@@ -56,6 +58,7 @@ Retrieve the balance of a wallet.
 #### Returns
 ##### Success
 `OK`
+
 | Field | Description |
 |---|---|
 | `amount` |balance amount in the wallet|
@@ -73,6 +76,7 @@ None
 #### Returns
 ##### Success
 `OK`
+
 | Field | Description |
 |---|---|
 | `tailBlockHash` |hash of the current tail block|
@@ -94,6 +98,7 @@ Retrieve the UTXOs in a wallet.
 #### Returns
 ##### Success
 `OK`
+
 | Field | Description |
 |---|---|
 | `utxos` |an array of [UTXO](#utxo)|
@@ -110,33 +115,13 @@ Retrieve a series of blocks from the blockchain.
 #### Parameters
 | Field | Description |
 |---|---|
-| `startBlockHashes` |an array of hashes of the block to retrieve from|
-| `maxCount` |number of subsequence blocks to retrieve (500 max)|
-
-#### Returns
-##### Success
-`OK`
-| Field | Description |
-|---|---|
-| `blocks` |an array of [blocks](#block)|
-If the `startBlockHashes`
-##### Errors
-`INVALIDARGUMENT` - maxCount exceeds the maximum count allowed (500)
-
-Apart from these errors, there could be [general errors](https://grpc.io/docs/guides/error.html#general-errors) and [network failures](https://grpc.io/docs/guides/error.html#network-failures).
-
-### GetBlocks
-#### Description
-Retrieve a series of blocks from the blockchain.
-#### Parameters
-| Field | Description |
-|---|---|
 | `startBlockHashes` |hash of the block to retrieve from, in an array; user may include more hashes in the array as fallback - the first block hash found in the current blockchain is used as the starting block; use genesis block if none of the given hashes exists|
 | `maxCount` |number of subsequence blocks to retrieve since the starting block (500 max)|
 
 #### Returns
 ##### Success
 `OK`
+
 | Field | Description |
 |---|---|
 | `blocks` |an array of [blocks](#block); number of blocks received may be less than `maxCount` because you have reached the tail of the blockchain|
@@ -157,6 +142,7 @@ Retrieve the block from blockchain given its hash.
 #### Returns
 ##### Success
 `OK`
+
 | Field | Description |
 |---|---|
 | `block` |the requested [block](#block)|
@@ -177,6 +163,7 @@ Retrieve the block at the given height in the current blockchain.
 #### Returns
 ##### Success
 `OK`
+
 | Field | Description |
 |---|---|
 | `block` |the requested [block](#block)|
@@ -201,6 +188,7 @@ Submit a transaction.
 
 ##### Errors
 `INVALIDARGUMENT` - transaction is malformed
+
 `FAILEDPRECONDITION` - transaction cannot be verified (e.g. inputs are invalid/unsigned)
 
 Apart from these errors, there could be [general errors](https://grpc.io/docs/guides/error.html#general-errors) and [network failures](https://grpc.io/docs/guides/error.html#network-failures).
@@ -232,6 +220,7 @@ Retrieve to the next transaction to be pushed to the transaction pool.
 #### Returns
 ##### Success
 `OK`
+
 | Field | Description |
 |---|---|
 | `transaction` |a new [transaction](#transaction) added to the transaction pool|
@@ -248,6 +237,7 @@ Retrieve all transactions in the transaction pool.
 #### Returns
 ##### Success
 `OK`
+
 | Field | Description |
 |---|---|
 | `transactions` |an array of all [transactions](#transaction) in the transaction pool|
@@ -266,6 +256,7 @@ Subscribe to an event in the network.
 #### Returns
 ##### Success
 `OK`
+
 | Field | Description |
 |---|---|
 | `data` |data returned after the event is triggered|
@@ -299,6 +290,7 @@ Get a list of peers that the node communicates with.
 #### Returns
 ##### Success
 `OK`
+
 | Field | Description |
 |---|---|
 | `peerList` |a [list of peers](#peerlist) that the node communicates with|
@@ -320,6 +312,7 @@ Register a new block producer to the network.
 
 ##### Errors
 `INVALIDARGUMENT` - address is invalid
+
 `FAILEDPRECONDITION` - already a producer or producer list is full
 
 Apart from these errors, there could be [general errors](https://grpc.io/docs/guides/error.html#general-errors) and [network failures](https://grpc.io/docs/guides/error.html#network-failures).
@@ -339,6 +332,7 @@ Request to send a transaction from a wallet on the server.
 #### Returns
 ##### Success
 `OK`
+
 | Field | Description |
 |---|---|
 | `contractAddr` |contract address of the deployed smart contract (if any)|
@@ -346,7 +340,9 @@ Request to send a transaction from a wallet on the server.
 
 ##### Errors
 `INVALIDARGUMENT` - send amount or from/to address is invalid
+
 `UNKNOWN` - error loading wallets from the wallet path
+
 `NOTFOUND` - sender wallet is not found
 
 Apart from these errors, there could be [general errors](https://grpc.io/docs/guides/error.html#general-errors) and [network failures](https://grpc.io/docs/guides/error.html#network-failures).
@@ -366,6 +362,7 @@ Request fund from the producer's wallet.
 
 ##### Errors
 `INVALIDARGUMENT` - amount or receiver's address is invalid, or the node is not a producer
+
 `FAILEDPRECONDITION` - producer's wallet does not have sufficient fund for the requested amount
 
 Apart from these errors, there could be [general errors](https://grpc.io/docs/guides/error.html#general-errors) and [network failures](https://grpc.io/docs/guides/error.html#network-failures).
