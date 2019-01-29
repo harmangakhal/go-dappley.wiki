@@ -111,6 +111,7 @@ go get -u -v github.com/dappley/go-dappley
 ```bash
 cd /path/to/go/workspace/src/github.com/dappley/go-dappley
 make
+# note: you may be asked to grant it superuser permission
 ```
 4. Try to run it!
 ```bash
