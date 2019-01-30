@@ -1,3 +1,4 @@
+
 # RPC API Reference
 ## List of APIs
 ### RPC APIs
@@ -29,7 +30,7 @@ Get the RPC API version running on the node.
 #### Parameters
 | Field | Description |
 |---|---|
-| `protoVersion` ||
+| `proto_version` ||
 
 #### Returns
 ##### Success
@@ -37,8 +38,8 @@ Get the RPC API version running on the node.
 
 | Field | Description |
 |---|---|
-| `protoVersion` ||
-| `serverVersion` ||
+| `proto_version` ||
+| `server_version` ||
 
 ##### Errors
 `INVALIDARGUMENT` - proto version given is invalid
@@ -79,8 +80,8 @@ None
 
 | Field | Description |
 |---|---|
-| `tailBlockHash` |hash of the current tail block|
-| `blockHeight` |height of the blockchain|
+| `tail_block_hash` |hash of the current tail block|
+| `block_height` |height of the blockchain|
 
 ##### Errors
 `INTERNAL` - error getting the tail block
@@ -102,7 +103,7 @@ Retrieve the UTXOs in a wallet.
 | Field | Description |
 |---|---|
 | `utxos` |an array of [UTXO](#utxo)|
-| `blockHeaders` |an array of [block headers](#blockheader)|
+| `block_headers` |an array of [block headers](#blockheader)|
 
 ##### Errors
 `INVALIDARGUMENT` - address given is invalid
@@ -115,8 +116,8 @@ Retrieve a series of blocks from the blockchain.
 #### Parameters
 | Field | Description |
 |---|---|
-| `startBlockHashes` |hash of the block to retrieve from, in an array; user may include more hashes in the array as fallback - the first block hash found in the current blockchain is used as the starting block; use genesis block if none of the given hashes exists|
-| `maxCount` |number of subsequence blocks to retrieve since the starting block (500 max)|
+| `start_block_hashes` |hash of the block to retrieve from, in an array; user may include more hashes in the array as fallback - the first block hash found in the current blockchain is used as the starting block; use genesis block if none of the given hashes exists|
+| `max_count` |number of subsequence blocks to retrieve since the starting block (500 max)|
 
 #### Returns
 ##### Success
@@ -124,7 +125,7 @@ Retrieve a series of blocks from the blockchain.
 
 | Field | Description |
 |---|---|
-| `blocks` |an array of [blocks](#block); number of blocks received may be less than `maxCount` because you have reached the tail of the blockchain|
+| `blocks` |an array of [blocks](#block); number of blocks received may be less than `max_count` because you have reached the tail of the blockchain|
 
 ##### Errors
 `INVALIDARGUMENT` - maxCount exceeds the maximum count allowed (500)
@@ -495,24 +496,26 @@ func Main(){
 | Field | Description |
 |---|---|
 |`amount`|amount of the UTXO|
-|`publicKeyHash`|public key hash of the wallet address|
+|`public_key_hash`|public key hash of the wallet address|
 |`txid`|ID of the transaction where the UTXO is generated|
-|`txIndex`|index of the UTXO in the array of transaction outputs|
+|`tx_index`|index of the UTXO in the array of transaction outputs|
 
 #### BlockHeader
 | Field | Description |
 |---|---|
 |`hash`|hash of the block|
-|`prevhash`|hash of the previous block|
+|`previous_hash`|hash of the previous block|
 |`nonce`|nonce used in producing the hash|
 |`timestamp`|timestamp of when the block is produced|
+|`signature`|signature of the producer|
+|`height`|height of the block in blockchain|
 
 #### Block
 | Field | Description |
 |---|---|
 |`header`|[block header](#blockheader)|
 |`transactions`|an array of [transactions](#transaction)|
-|`parentHash`|hash of the previous block|
+|`parent_hash`|hash of the previous block|
 
 #### Transaction
 | Field | Description |
@@ -528,13 +531,13 @@ func Main(){
 |`txid`|ID of the transaction where the UTXO is generated|
 |`vout`|index of the UTXO in the array of transaction outputs|
 |`signature`|signature of the wallet|
-|`pubkey`|public key of the wallet|
+|`public_key`|public key of the wallet|
 
 #### TXOutput
 | Field | Description |
 |---|---|
 |`value`|value of the transaction output|
-|`pubKeyHash`|public key hash of the receiving wallet address|
+|`public_key_hash`|public key hash of the receiving wallet address|
 |`contract`|smart contract script if the transaction is a smart contract transaction|
 
 #### SendTransactionStatus
@@ -542,15 +545,15 @@ func Main(){
 |---|---|
 |`txid`|ID of the transaction|
 |`code`|RPC status code indicating the result of sending the transaction|
-|`msg`|message about the status|
+|`message`|message about the status|
 
 #### Peerlist
 | Field | Description |
 |---|---|
-|`peerlist`|an array of [peers](#peer)|
+|`peer_list`|an array of [peers](#peer)|
 
 #### Peer
 | Field | Description |
 |---|---|
-|`peerid`|ID of the peer|
-|`addr`|address of the peer|
+|`id`|ID of the peer|
+|`address`|address of the peer|
