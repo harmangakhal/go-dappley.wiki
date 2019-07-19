@@ -1,7 +1,7 @@
 
 # RPC API Reference
 ## List of APIs
-### RPC APIs
+### RPC
 - [GetVersion](#getversion)
 - [GetBalance](#getbalance)
 - [GetBlockchainInfo](#getblockchaininfo)
@@ -15,13 +15,18 @@
 - [GetAllTransactionsFromTxPool](#getalltransactionsfromtxpool)
 - [Subscribe](#subscribe)
 
-### RPC Admin APIs
+### RPC Admin
 - [AddPeer](#addpeer)
 - [Send](#send)
 - [GetPeerInfo](#getpeerinfo)
 - [SendFromMiner](#sendfromminer)
 - [AddProducer](#addproducer)
 - [UnlockWallet](#unlockwallet)
+
+### RPC Metrics
+- [GetStats](#getstats)
+- [GetNodeConfig](#getnodeconfig)
+- [SetNodeConfig](#setnodeconfig)
 
 ## API Usage
 ### GetVersion
@@ -265,7 +270,7 @@ Subscribe to an event in the network.
 ##### Errors
 There could be [general errors](https://grpc.io/docs/guides/error.html#general-errors) and [network failures](https://grpc.io/docs/guides/error.html#network-failures).
 
-## RPC Admin APIs
+## RPC Admin API
 ### AddPeer
 #### Description
 Connect the node to a new peer.
@@ -383,8 +388,73 @@ Unlock the node's client wallets for 5 minutes.
 
 Apart from these errors, there could be [general errors](https://grpc.io/docs/guides/error.html#general-errors) and [network failures](https://grpc.io/docs/guides/error.html#network-failures).
 
+## RPC Metrics Service API
+### GetStats
+#### Description
+Retrieve Node Statistics.
+#### Parameters
+(no additional fields are required in the request)
+#### Returns
+##### Success
+| Field | Description |
+|---|---|
+| `stats` | a new [stats](#Metrics) instance |
+
+##### Errors
+
+No errors are expected apart from [general errors](https://grpc.io/docs/guides/error.html#general-errors) and [network failures](https://grpc.io/docs/guides/error.html#network-failures).
+
+### GetNodeConfig
+#### Description
+Retrieve Node Configuration.
+#### Parameters
+(no additional fields are required in the request)
+#### Returns
+
+##### <a name="GetNodeConfig-Success"></a>Success
+| Field | Description |
+|---|---|
+| `txPoolLimit` | transaction pool size limit in KB |
+| `blkSizeLimit` | block size limit in KB |
+| `maxConnectionOut` | maximum number of outgoing connections to peer nodes |
+| `maxConnectionIn` | maximum number of incoming connections to peer nodes |
+| `producerAddress` | the unique identifier of the node's block producer |
+| `producers` | list of `producerAddress` in a DPOS dynasty |
+| `maxProducers` | maximum number of producers in a DPOS dynasty |
+| `IPFSAddress` | IPFS Address of the node (aka `fullAddress`) |
+| `RPCPort` | port number at which these RPC services run on |
+
+##### Errors
+
+No errors are expected apart from [general errors](https://grpc.io/docs/guides/error.html#general-errors) and [network failures](https://grpc.io/docs/guides/error.html#network-failures).
+
+### SetNodeConfig
+#### Description
+Set Node Configuration.
+#### Parameters
+| Field | Description |
+|---|---|
+| `updatedConfigs` | a set of `ConfigType`'s representating the parameters containing values to updated. (`ConfigType`'s : `TX_POOL_LIMIT`, `BLK_SIZE_LIMIT`, `MAX_CONN_OUT`, `MAX_CONN_IN`, `MAX_PRODUCERS`, `PRODUCERS`)|
+| `txPoolLimit` | transaction pool size limit in KB |
+| `blkSizeLimit` | block size limit in KB |
+| `maxConnectionOut` | maximum number of outgoing connections to peer nodes |
+| `maxConnectionIn` | maximum number of incoming connections to peer nodes |
+| `maxProducers` | maximum number of producers in a DPOS dynasty |
+| `producers` | list of `producerAddress` in a DPOS dynasty |
+
+#### Returns
+##### Success
+Same as [GetNodeConfig](#GetNodeConfig-Success).
+
+##### Errors
+
+`INVALIDARGUMENT` - the `updateConfigs` must be valid, `maxProducer` and `producers` can only be set under the `DPOS` consensus algorithm, and `producers` - must be all be valid, contain at most `maxProducer` of them as well as contain no duplicates.
+
+Apart from these errors, there could be [general errors](https://grpc.io/docs/guides/error.html#general-errors) and [network failures](https://grpc.io/docs/guides/error.html#network-failures).
+
+
 ## Sample Code
-The sections below give examples using the RPC API and Admin RPC API in Go.
+The sections below give examples using the RPC APIs in Go.
 
 Click [here](http://avi.im/grpc-errors/) for more details on handling RPC response status/error in all supported languages.
 
@@ -489,6 +559,47 @@ func Main(){
 }
 ```
 
+### RPC Metrics API
+This sample code fetches the current node configuration.
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"log"
+
+	"github.com/gogo/protobuf/proto"
+	"google.golang.org/grpc"
+	"google.golang.org/grpc/status"
+
+	rpcpb "github.com/dappley/go-dappley/rpc/pb"
+)
+
+//rpcPort should be configured to the rpc server port
+const rpcPort = 50050
+
+func main() {
+	var conn *grpc.ClientConn
+	conn, err := grpc.Dial(fmt.Sprint(":", rpcPort), grpc.WithInsecure())
+	if err != nil {
+		log.Panic(err)
+	}
+	defer conn.Close()
+
+	c := rpcpb.NewMetricServiceClient(conn)
+	response, err := c.RpcGetNodeConfig(
+		context.Background(),
+		&rpcpb.MetricsServiceRequest{},
+	)
+	if err != nil {
+		st := status.Convert(err)
+		log.Panic(st.Message())
+	}
+	fmt.Println(proto.MarshalTextString(response))
+}
+```
+
 ## Appendix
 
 ### Data Structures
@@ -556,4 +667,25 @@ func Main(){
 | Field | Description |
 |---|---|
 |`id`|ID of the peer|
-|`address`|address of the peer|
+|`addresses`|addresses of the peer|
+|`latency`|latency measured as the RTT of a ping between the node and it's peer|
+
+#### Metrics
+| Field | Description |
+| --- | --- |
+| `dataStore`| generates and stores timeseries data of [stat](#stat)'s at a fixed interval |
+| `peers` | list of [peers](#peer) |
+| `blockStats` | the number of transactions per block and the block height for blocks produced by the node in the last 2 hours |
+
+#### DataStore
+| Field | Description |
+| --- | --- |
+| `metrics` | key-value pair mapping metric name to a list of [stat](#stat)'s |
+
+#### Stat
+| Field | Description |
+| --- | --- |
+| `transactionPoolSize` | number of transactions in the transaction pool |
+| `memoryStats` | number of bytes of heap used (`heapUsed`) and availiable (`heapSys`) for the `dapp` process |
+| `cpuPercentage` | the percentage of the CPU time the node's `dapp` process takes up |
+| `forkStats` | number of forks in the blockchain (`numForks`) and the length of the longest fork (`longestFork`) |
